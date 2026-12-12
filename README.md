@@ -1,4 +1,3 @@
-
 # SysGuard – System Monitoring & Diagnostics Tool
 
 ![Python](https://img.shields.io/badge/Python-3-blue)
@@ -8,55 +7,35 @@
 
 ## Overview
 
-SysGuard is a desktop-based system monitoring and diagnostics
-application designed to assist IT support technicians, service
-desk analysts, and computer users in identifying system
-performance issues.
-
-The application provides real-time resource monitoring,
-rule-based diagnostics, troubleshooting recommendations,
-historical performance tracking, and diagnostic report generation
-through a user-friendly graphical interface.
+SysGuard is a desktop system monitoring and diagnostics application designed to assist IT support technicians, service desk analysts and computer users in identifying performance issues. It combines real-time resource monitoring, rule-based diagnostics, troubleshooting recommendations, historical tracking and report generation in a graphical interface.
 
 ## Features
 
 ### Dashboard
-- Real-time CPU utilisation monitoring
-- RAM usage and availability monitoring
-- Storage utilisation monitoring
+- Live CPU, RAM and storage utilisation monitoring
 - Overall system health assessment
 - Operating system and hardware information
 - Automatic performance updates
 
 ### System Diagnostics
-- Rule-based CPU, memory, and storage analysis
-- Normal, Warning, and Critical health classifications
-- Automated troubleshooting recommendations
-- Exportable diagnostic reports in TXT format
+- Rule-based CPU, memory and storage analysis
+- Normal, Warning and Critical health classifications
+- Troubleshooting recommendations
+- Diagnostic report export in TXT format
 
 ### Process Monitoring
-- Real-time running process monitoring
-- Process ID (PID) identification
-- Individual CPU and memory consumption
-- Instant process searching
-- Interactive column sorting
-- High CPU usage highlighting
-- Automatic process table refresh
+- Running process IDs, names, CPU and memory consumption
+- Instant process searching and interactive column sorting
+- High CPU usage highlighting and automatic refresh
 
 ### Performance History
-- SQLite-based historical data storage
-- Automatic performance logging
-- Manual performance snapshots
-- Average resource utilisation statistics
-- CSV export for further analysis
-- Historical data management
+- SQLite-based historical storage and automatic logging
+- Manual snapshots and average utilisation statistics
+- CSV export and historical data management
 
 ### Settings
-- Configurable dashboard refresh intervals
-- Configurable process refresh intervals
-- Configurable automatic logging intervals
-- Persistent user preferences
-- Restore default settings
+- Configurable dashboard, process and logging intervals
+- Persistent preferences and restore defaults
 
 ## Technologies Used
 
@@ -65,12 +44,11 @@ through a user-friendly graphical interface.
 | Python | Application development |
 | Tkinter | Graphical user interface |
 | psutil | System resource monitoring |
-| SQLite | Historical data storage |
-| SQL | Database operations |
+| SQLite / SQL | Historical data storage |
 | JSON | Persistent configuration |
 | CSV | Historical data export |
-| PyInstaller | Executable packaging |
-| Git and GitHub | Version control |
+| PyInstaller | Optional executable packaging |
+| Git / GitHub | Version control |
 
 ## Project Structure
 
@@ -93,16 +71,14 @@ SysGuard/
 | Module | Responsibility |
 |---|---|
 | main.py | GUI and application coordination |
-| monitor.py | System performance and hardware information |
-| diagnostics.py | Rule-based system health assessment |
+| monitor.py | System performance and device information |
+| diagnostics.py | Rule-based health assessment |
 | processes.py | Running process monitoring |
 | database.py | SQLite database management |
 | reports.py | Diagnostic report generation |
 | config.py | Persistent application settings |
 
-The application follows a modular architecture and separation
-of concerns to improve maintainability, readability, and
-scalability.
+The modular architecture separates monitoring, diagnostics, persistence and presentation to improve maintainability.
 
 ## Diagnostic Thresholds
 
@@ -112,78 +88,31 @@ scalability.
 | RAM | Below 70% | 70% to below 85% | 85% and above |
 | Storage | Below 75% | 75% to below 90% | 90% and above |
 
-Diagnostic thresholds provide rule-based indicators and do
-not necessarily indicate hardware failure.
+These thresholds are rule-based indicators, not proof of hardware failure.
 
 ## Installation
 
-### Prerequisites
-
-- Python 3.10 or later recommended
-- Windows operating system
-- Python installation with Tkinter
-- pip package manager
-
-### Step 1: Clone the repository
+Prerequisites: Windows, Python 3.10 or later recommended, Tkinter and pip.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/SysGuard.git
+git clone https://github.com/shreysoral/SysGuard.git
 cd SysGuard
-```
-
-### Step 2: Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 3: Run the application
-
-```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
 ## Build a Windows Executable
 
-Install PyInstaller:
-
 ```bash
-pip install pyinstaller
-```
-
-Generate the executable:
-
-```bash
+python -m pip install pyinstaller
 python -m PyInstaller --onefile --windowed --name SysGuard main.py
 ```
 
-The generated executable will be available at:
-
-```text
-dist/SysGuard.exe
-```
+The expected output is `dist/SysGuard.exe`.
 
 ## Data Storage and Privacy
 
-SysGuard stores application settings and monitoring history
-locally on the user's computer.
-
-Default Windows storage location:
-
-```text
-%LOCALAPPDATA%\SysGuard
-```
-
-Stored files:
-
-- sysguard.db
-- settings.json
-
-SysGuard does not transmit monitoring data to external servers.
-
-Exported diagnostic reports may contain computer names,
-hardware information, and running process details. Users
-should review reports before sharing them.
+Settings and monitoring history are stored locally in `%LOCALAPPDATA%\SysGuard` on Windows, in `settings.json` and `sysguard.db`. The application does not transmit monitoring data to external servers. Exported reports may contain hostnames, hardware information and process details; review them before sharing.
 
 ## Practical Use Cases
 
@@ -191,42 +120,32 @@ should review reports before sharing them.
 - Identifying resource-intensive applications
 - Monitoring workstation performance
 - Investigating high CPU and memory utilisation
-- Tracking historical system performance
+- Tracking historical performance
 - Generating diagnostic reports for technical support
-- Supporting preventive system maintenance
 
 ## Software Engineering Concepts
 
-This project demonstrates practical implementation of:
-
-- Modular software architecture
-- Event-driven programming
-- GUI development
-- Database integration
-- CRUD operations
-- Exception handling
+- Modular architecture and event-driven programming
+- GUI development and database integration
+- CRUD operations and exception handling
 - Persistent configuration management
-- Real-time system monitoring
-- File handling and data export
-- Software packaging
-- Version control
+- System monitoring, file handling and data export
+- Version control and optional software packaging
 
 ## Limitations
 
-- Primarily designed for Windows.
+- Primarily designed for Windows; final Windows GUI and executable testing should be completed before release.
 - Some operating system processes may restrict access.
 - Initial CPU readings may be zero until sampling begins.
-- Diagnostic recommendations are based on predefined rules.
-- High resource utilisation does not always indicate a fault.
-- The application does not automatically terminate processes
-  or modify system files.
+- Storage monitoring covers the drive containing the user's home directory.
+- Diagnostics use predefined rules; high utilisation does not always indicate a fault.
+- The application does not automatically terminate processes or modify system files.
 
 ## Future Enhancements
 
 - Historical performance charts
 - Custom diagnostic thresholds
-- Network performance monitoring
-- Battery health monitoring
+- Network and battery monitoring
 - Desktop resource utilisation notifications
 - PDF diagnostic reports
 - Machine learning-based anomaly detection
@@ -234,11 +153,11 @@ This project demonstrates practical implementation of:
 
 ## Developer
 
-**Shrey Soral**
-
-BSc Information Technology  
-Curtin University Dubai
+**Shrey Soral**  
+BSc Information Technology, Curtin University Dubai  
+GitHub: [shreysoral](https://github.com/shreysoral)
 
 ## Project Version
 
 Version 1.0
+
