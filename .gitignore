@@ -1,0 +1,36 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Personal settings
+settings.json
+
+# Generated reports
+SysGuard_Report_*.txt
+SysGuard_History*.csv
+
+# Executable build files
+build/
+dist/
+*.spec
+*.exe
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
